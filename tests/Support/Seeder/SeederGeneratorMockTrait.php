@@ -9,11 +9,11 @@ trait SeederGeneratorMockTrait
 {
     use GeneratorMockTrait;
 
-    public function mockFilesystem(): void
+    public function mockFilesystem(string $databaseSeederFixture = 'existed_database_seeder.php'): void
     {
         $fileSystemMock = new FileSystemMock();
         $fileSystemMock->seeders = [
-            'DatabaseSeeder.php' => file_get_contents(getcwd() . '/tests/fixtures/SeederGeneratorTest/existed_database_seeder.php'),
+            'DatabaseSeeder.php' => file_get_contents(getcwd() . "/tests/fixtures/SeederGeneratorTest/{$databaseSeederFixture}"),
         ];
 
         $fileSystemMock->setStructure();

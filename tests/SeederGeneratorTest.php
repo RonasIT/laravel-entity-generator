@@ -44,6 +44,23 @@ class SeederGeneratorTest extends TestCase
         $this->assertGeneratedFileEquals('post_seeder.php', 'database/seeders/PostSeeder.php');
     }
 
+    public function testCreateSeederDatabaseSeederAlreadyContainsCall()
+    {
+        $this->mockFilesystem('database_seeder_with_post_seeder.php');
+
+        app(SeederGenerator::class)
+            ->setFields($this->getFieldsDTO())
+            ->setRelations(new RelationsDTO(
+                hasMany: ['Comment'],
+                belongsTo: ['User'],
+            ))
+            ->setModel('Post')
+            ->generate();
+
+        $this->assertGeneratedFileEquals('database_seeder_with_post_seeder.php', 'database/seeders/DatabaseSeeder.php');
+        $this->assertGeneratedFileEquals('post_seeder.php', 'database/seeders/PostSeeder.php');
+    }
+
     public function testCreateSeederEmptyDatabaseSeederStubNotExist()
     {
         config(['entity-generator.stubs.database_empty_seeder' => 'entity-generator::database_seed_empty']);
