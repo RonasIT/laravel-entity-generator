@@ -6,9 +6,8 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\Column;
-use Doctrine\DBAL\Types\DateTimeType;
-use Doctrine\DBAL\Types\IntegerType;
-use Doctrine\DBAL\Types\StringType;
+use Doctrine\DBAL\Types\Type;
+use Doctrine\DBAL\Types\Types;
 use Illuminate\Database\Connection as LaravelConnection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -91,9 +90,9 @@ trait GeneratorMockTrait
         $schemaManagerMock
             ->shouldReceive('listTableColumns')
             ->andReturn([
-                new Column('id', new IntegerType()),
-                new Column('title', new StringType()),
-                new Column('created_at', new DateTimeType()),
+                new Column('id', Type::getType(Types::INTEGER)),
+                new Column('title', Type::getType(Types::STRING)),
+                new Column('created_at', Type::getType(Types::DATETIME_MUTABLE)),
             ]);
 
         $connectionMock = Mockery::mock(Connection::class);
