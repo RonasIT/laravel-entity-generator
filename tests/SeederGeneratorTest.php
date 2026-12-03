@@ -7,6 +7,7 @@ use RonasIT\EntityGenerator\Events\WarningEvent;
 use RonasIT\EntityGenerator\Exceptions\ResourceAlreadyExistsException;
 use RonasIT\EntityGenerator\Generators\SeederGenerator;
 use RonasIT\EntityGenerator\Tests\Support\Seeder\SeederGeneratorMockTrait;
+use RonasIT\Larabuilder\Exceptions\NodeNotExistException;
 
 class SeederGeneratorTest extends TestCase
 {
@@ -59,6 +60,25 @@ class SeederGeneratorTest extends TestCase
 
         $this->assertGeneratedFileEquals('database_seeder_with_post_seeder.php', 'database/seeders/DatabaseSeeder.php');
         $this->assertGeneratedFileEquals('post_seeder.php', 'database/seeders/PostSeeder.php');
+    }
+
+    public function testCreateSeederDatabaseSeederWithoutRunMethod()
+    {
+        $this->mockFilesystem('database_seeder_without_run.php');
+
+        try {
+            app(SeederGenerator::class)
+                ->setFields($this->getFieldsDTO())
+                ->setModel('Post')
+                ->generate();
+
+            $this->fail('NodeNotExistException was not thrown.');
+        } catch (NodeNotExistException $exception) {
+            $this->assertEquals("Method 'run' does not exist.", $exception->getMessage());
+        }
+
+        $this->assertGeneratedFileEquals('database_seeder_without_run.php', 'database/seeders/DatabaseSeeder.php');
+        $this->assertFileDoesNotExist("{$this->generatedFileBasePath}/database/seeders/PostSeeder.php");
     }
 
     public function testCreateSeederEmptyDatabaseSeederStubNotExist()
