@@ -33,9 +33,9 @@ class SeederGenerator extends EntityGenerator
             $this->createDatabaseSeeder();
         }
 
-        $this->createEntitySeeder();
-
         $this->appendSeederToList();
+
+        $this->createEntitySeeder();
     }
 
     protected function createDatabaseSeeder(): void
